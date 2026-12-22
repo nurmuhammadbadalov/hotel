@@ -1,0 +1,392 @@
+export const HERO_IMAGE =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThF8eYEa4sdnRdNyZQhNGTyByzr706H82Hmn_AmMjpow&s=10";
+
+export const GALLERY_IMAGES = [
+  {
+    id: "g1",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThF8eYEa4sdnRdNyZQhNGTyByzr706H82Hmn_AmMjpow&s=10",
+    title: "Osiyo Hotel — Bosh Fasad & Kirish",
+    tag: "Grand Exterior",
+  },
+  {
+    id: "g2",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzsyQPnuSUJop72E-Q1mcc6ry1VtRs3UWr4ckcV8dfcw&s=10",
+    title: "Qirollik Lyuks Interyeri",
+    tag: "Royal Suite",
+  },
+  {
+    id: "g3",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiELZX-NgryDUwD5odsnCWaqN9zegfRzMj2AHX-tXbFA&s",
+    title: "Panoramali Yotoqxona",
+    tag: "Panoramic View",
+  },
+  {
+    id: "g4",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHHbf7iXnIqfooGrAbVccDW7DpW0_BVRPGSxDIRYh7nw&s",
+    title: "Tungi Hovuz & Lounge",
+    tag: "Pool & Spa",
+  },
+  {
+    id: "g5",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDjtCp2_2CNnPtriD41BcdL42x80k6vLkSX_pXNLfE4A&s",
+    title: "VIP Prezident Apartamenti",
+    tag: "Presidential",
+  },
+  {
+    id: "g6",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJARJmT2cP3wA2DF_WtW_mIj6MCYiMgyKLswWxOXZ54w&s",
+    title: "Sharqona Restoran Zali",
+    tag: "Fine Dining",
+  },
+  {
+    id: "g7",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhBGfcPOCv4eYFNm-XLRFaJV7as_lqWW36UyqL1rcDrA&s=10",
+    title: "Biznes Klass Xonasi",
+    tag: "Executive",
+  },
+  {
+    id: "g8",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYmN42l-FRLE3_FIjEUnUQYcSaZB5C24Ez3KzAzVSWLQ&s=10",
+    title: "Marmar Lobby & Qabulxona",
+    tag: "Grand Lobby",
+  },
+  {
+    id: "g9",
+    url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-4YabOHUkXDYKdGdHo2Gf6kkSEIhKFQ_g4BiNnIvQw&s=10",
+    title: "Terassa & Shom Manzara",
+    tag: "Sky Terrace",
+  },
+  {
+    id: "g10",
+    url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+    title: "Osiyo Royal Villa & Hovuz",
+    tag: "Pool & Spa",
+  },
+  {
+    id: "g11",
+    url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+    title: "Tungi Kurort & Palm Oasis",
+    tag: "Grand Exterior",
+  },
+  {
+    id: "g12",
+    url: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+    title: "Oltin Klassik Suite",
+    tag: "Royal Suite",
+  },
+  {
+    id: "g13",
+    url: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+    title: "Infinity Pool & Lounge",
+    tag: "Pool & Spa",
+  },
+  {
+    id: "g14",
+    url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+    title: "Oltin Qandilli Restoran",
+    tag: "Fine Dining",
+  },
+  {
+    id: "g15",
+    url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    title: "Deluxe Marmar Yotoqxona",
+    tag: "Executive",
+  },
+];
+
+export const INITIAL_BRANCHES = [
+  {
+    id: "b1",
+    name: "Osiyo Hotel — Toshkent City",
+    city: "Toshkent",
+    address: "Amir Temur shoh ko‘chasi, 108",
+    manager: "Sardorbek Alimov",
+    phone: "+998 71 200 11 01",
+    roomsCount: 42,
+    rating: 4.9,
+  },
+  {
+    id: "b2",
+    name: "Osiyo Hotel — Samarqand Registon",
+    city: "Samarqand",
+    address: "Registon maydoni yoni, 14",
+    manager: "Malika Karimova",
+    phone: "+998 66 230 22 02",
+    roomsCount: 36,
+    rating: 4.9,
+  },
+  {
+    id: "b3",
+    name: "Osiyo Hotel — Buxoro Ark",
+    city: "Buxoro",
+    address: "Bahouddin Naqshband ko‘chasi, 55",
+    manager: "Javohir Rustamov",
+    phone: "+998 65 224 33 03",
+    roomsCount: 28,
+    rating: 4.8,
+  },
+  {
+    id: "b4",
+    name: "Osiyo Hotel — Xiva Ichan Qal'a",
+    city: "Xiva",
+    address: "Pahlavon Mahmud ko‘chasi, 9",
+    manager: "Dilnoza Tursunova",
+    phone: "+998 62 375 44 04",
+    roomsCount: 24,
+    rating: 4.8,
+  },
+  {
+    id: "b5",
+    name: "Osiyo Hotel — Chimyon Resort",
+    city: "Toshkent vil.",
+    address: "Bo‘stonliq tumani, Chimyon tog‘ yonbag‘ri",
+    manager: "Azizbek Niyozov",
+    phone: "+998 70 715 55 05",
+    roomsCount: 30,
+    rating: 5.0,
+  },
+];
+
+export const INITIAL_ROOMS = [
+  {
+    id: "r1",
+    name: "Royal Osiyo Presidential Suite",
+    category: "Presidential",
+    branch: "Osiyo Hotel — Toshkent City",
+    price: 380,
+    guests: 4,
+    size: 120,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDjtCp2_2CNnPtriD41BcdL42x80k6vLkSX_pXNLfE4A&s",
+    description:
+      "Panoramali derazalar, shaxsiy jakuzi, marmar hammom va 24/7 shaxsiy butler xizmati bilan jihozlangan oliy toifadagi apartament.",
+    amenities: ["Wi-Fi 6", "Jakuzi", "Nonushta", "SPA kirish", "VIP Transfer"],
+  },
+  {
+    id: "r2",
+    name: "Gold Imperial Deluxe",
+    category: "Luxury",
+    branch: "Osiyo Hotel — Samarqand Registon",
+    price: 220,
+    guests: 2,
+    size: 65,
+    rating: 4.9,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzsyQPnuSUJop72E-Q1mcc6ry1VtRs3UWr4ckcV8dfcw&s=10",
+    description:
+      "Sharqona naqshlar va zamonaviy italyan mebellari uyg‘unlashgan, Registon manzarali hashamatli lyuks xona.",
+    amenities: ["Wi-Fi", "King Bed", "Mini Bar", "Nonushta", "Balkon"],
+  },
+  {
+    id: "r3",
+    name: "Panorama Sky Suite",
+    category: "Suite",
+    branch: "Osiyo Hotel — Toshkent City",
+    price: 260,
+    guests: 3,
+    size: 78,
+    rating: 4.9,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiELZX-NgryDUwD5odsnCWaqN9zegfRzMj2AHX-tXbFA&s",
+    description:
+      "Yuqori qavatda joylashgan, shahar chiroqlariga ochiluvchi keng terassa va alohida mehmonxona qismiga ega xona.",
+    amenities: ["Shahar manzarasi", "Smart TV", "Kofe mashinasi", "SPA"],
+  },
+  {
+    id: "r4",
+    name: "Poolside Oasis Villa Room",
+    category: "Luxury",
+    branch: "Osiyo Hotel — Chimyon Resort",
+    price: 295,
+    guests: 4,
+    size: 85,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHHbf7iXnIqfooGrAbVccDW7DpW0_BVRPGSxDIRYh7nw&s",
+    description:
+      "Tog‘ havosi va isitiladigan hovuzga to‘g‘ridan-to‘g‘ri chiqish imkoniyatiga ega premium dam olish xonasi.",
+    amenities: ["Hovuzga chiqish", "Sauna", "Nonushta", "Kamin"],
+  },
+  {
+    id: "r5",
+    name: "Executive Business Classic",
+    category: "Business",
+    branch: "Osiyo Hotel — Buxoro Ark",
+    price: 145,
+    guests: 2,
+    size: 45,
+    rating: 4.7,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhBGfcPOCv4eYFNm-XLRFaJV7as_lqWW36UyqL1rcDrA&s=10",
+    description:
+      "Ishbilarmon mehmonlar uchun maxsus ish stoli, tezkor internet va sokin muhit yaratilgan qulay xona.",
+    amenities: ["Ish stoli", "Tezkor Wi-Fi", "Nonushta", "Dazmol"],
+  },
+  {
+    id: "r6",
+    name: "Silk Road Heritage Suite",
+    category: "Suite",
+    branch: "Osiyo Hotel — Xiva Ichan Qal'a",
+    price: 185,
+    guests: 2,
+    size: 58,
+    rating: 4.8,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYmN42l-FRLE3_FIjEUnUQYcSaZB5C24Ez3KzAzVSWLQ&s=10",
+    description:
+      "Qadimiy Xiva ruhi va 5 yulduzli qulaylikni o‘zida mujassam etgan noyob dizayndagi xona.",
+    amenities: ["Tarixiy manzara", "Nonushta", "Hamom", "Wi-Fi"],
+  },
+  {
+    id: "r7",
+    name: "Sunset Terrace Penthouse",
+    category: "Presidential",
+    branch: "Osiyo Hotel — Toshkent City",
+    price: 420,
+    guests: 5,
+    size: 145,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-4YabOHUkXDYKdGdHo2Gf6kkSEIhKFQ_g4BiNnIvQw&s=10",
+    description:
+      "Shaxsiy ochiq terassa, kechki sham yorug‘idagi ovqatlanish hududi va eng yuqori darajadagi maxfiylik.",
+    amenities: ["Shaxsiy terassa", "Butler", "VIP Transfer", "Jacuzzi"],
+  },
+  {
+    id: "r8",
+    name: "Grand Dining & Stay Deluxe",
+    category: "Standard",
+    branch: "Osiyo Hotel — Samarqand Registon",
+    price: 120,
+    guests: 2,
+    size: 38,
+    rating: 4.7,
+    available: true,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJARJmT2cP3wA2DF_WtW_mIj6MCYiMgyKLswWxOXZ54w&s",
+    description:
+      "Shinam, yorug‘ va barcha zarur zamonaviy qulayliklarga ega klassik mehmonxona xonasi.",
+    amenities: ["Wi-Fi", "Konditsioner", "Nonushta", "Smart TV"],
+  },
+  {
+    id: "r9",
+    name: "Emerald Lagoon Pool Suite",
+    category: "Luxury",
+    branch: "Osiyo Hotel — Chimyon Resort",
+    price: 310,
+    guests: 3,
+    size: 92,
+    rating: 4.9,
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+    description:
+      "Tropik uslubdagi shaxsiy ayvon, isitiladigan hovuz va SPA muolajalariga cheksiz kirish imkoniyati.",
+    amenities: ["Shaxsiy hovuz", "SPA", "Nonushta", "Mini Bar"],
+  },
+  {
+    id: "r10",
+    name: "Imperial Gold King Room",
+    category: "Suite",
+    branch: "Osiyo Hotel — Toshkent City",
+    price: 240,
+    guests: 2,
+    size: 62,
+    rating: 4.9,
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+    description:
+      "Keng King-size karavot, ovoz o‘tkazmaydigan oynalar va shahar markaziga qaragan balkon.",
+    amenities: ["King Bed", "Balkon", "Smart TV", "Wi-Fi 6"],
+  },
+];
+
+export const INITIAL_BOOKINGS = [
+  {
+    id: "BK-1041",
+    customerName: "Jasur Toshmatov",
+    phone: "+998 90 123 45 67",
+    roomId: "r1",
+    roomName: "Royal Osiyo Presidential Suite",
+    branch: "Osiyo Hotel — Toshkent City",
+    days: 3,
+    totalPrice: 1140,
+    status: "Tasdiqlangan",
+    createdAt: "2026-12-20 14:20",
+  },
+  {
+    id: "BK-1042",
+    customerName: "Madina Abdullayeva",
+    phone: "+998 93 555 12 88",
+    roomId: "r2",
+    roomName: "Gold Imperial Deluxe",
+    branch: "Osiyo Hotel — Samarqand Registon",
+    days: 2,
+    totalPrice: 440,
+    status: "Kutilmoqda",
+    createdAt: "2026-12-21 09:45",
+  },
+  {
+    id: "BK-1043",
+    customerName: "Otabek Mirzayev",
+    phone: "+998 97 777 09 09",
+    roomId: "r4",
+    roomName: "Poolside Oasis Villa Room",
+    branch: "Osiyo Hotel — Chimyon Resort",
+    days: 4,
+    totalPrice: 1180,
+    status: "Tasdiqlangan",
+    createdAt: "2026-12-21 18:10",
+  },
+  {
+    id: "BK-1044",
+    customerName: "Alisher Vohidov",
+    phone: "+998 91 340 22 11",
+    roomId: "r5",
+    roomName: "Executive Business Classic",
+    branch: "Osiyo Hotel — Buxoro Ark",
+    days: 2,
+    totalPrice: 290,
+    status: "Bekor qilingan",
+    createdAt: "2026-12-22 11:05",
+  },
+];
+
+export const INITIAL_REVIEWS = [
+  {
+    id: "rev1",
+    author: "Shahzod Rakhimov",
+    roomName: "Royal Osiyo Presidential Suite",
+    rating: 5,
+    comment:
+      "Juda ham hashamatli va shinam! Xizmat ko‘rsatish darajasi Dubay mehmonxonalaridan qolishmaydi. Albatta yana qaytamiz.",
+    date: "2026-12-18",
+  },
+  {
+    id: "rev2",
+    author: "Elena Petrova",
+    roomName: "Gold Imperial Deluxe",
+    rating: 5,
+    comment:
+      "Registon maydoniga qaragan manzara hayratlanarli. Nonushta juda mazali, xodimlar esa nihoyatda xushmuomala.",
+    date: "2026-12-19",
+  },
+  {
+    id: "rev3",
+    author: "Kamoliddin Usmonov",
+    roomName: "Poolside Oasis Villa Room",
+    rating: 4,
+    comment:
+      "Chimyon filialida dam oldik, hovuz va SPA zonasi ajoyib. Oilaviy dam olish uchun eng zo‘r tanlov.",
+    date: "2026-12-21",
+  },
+];

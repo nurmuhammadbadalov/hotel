@@ -1,0 +1,216 @@
+import React, { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
+import {
+  Crown,
+  Home,
+  BedDouble,
+  Building2,
+  Image as ImageIcon,
+  MessageSquareQuote,
+  Heart,
+  ShieldCheck,
+  Sun,
+  Moon,
+  Menu,
+  X,
+} from "lucide-react";
+import { useHotel } from "../context/HotelContext";
+import { useToast } from "../context/ToastContext";
+import Footer from "./Footer";
+import ConciergeWidget from "./ConciergeWidget";
+
+export default function PublicLayout({ children }) {
+  const { theme, toggleTheme, lang, setLang, t, favorites } = useHotel();
+  const { showToast } = useToast();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLangChange = (newLang) => {
+    setLang(newLang);
+    const labels = { uz: "O‘zbekcha", ru: "Русский", en: "English" };
+    showToast(`Til o‘zgartirildi: ${labels[newLang]}`, "info");
+  };
+
+  const handleThemeToggle = () => {
+    toggleTheme();
+    showToast(
+      theme === "dark" ? "Yorug‘ rejim yoqildi ☀️" : "Tungi rejim yoqildi 🌙",
+      "info"
+    );
+  };
+
+  const navItems = [
+    { to: "/", label: t.nav.home, icon: Home, end: true },
+    { to: "/rooms", label: t.nav.rooms, icon: BedDouble },
+    { to: "/branches", label: t.nav.branches, icon: Building2 },
+    { to: "/gallery", label: t.nav.gallery, icon: ImageIcon },
+    { to: "/reviews", label: t.nav.reviews, icon: MessageSquareQuote },
+    {
+      to: "/favorites",
+      label: t.nav.favorites,
+      icon: Heart,
+      badge: favorites.length,
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col">
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-amber-500/20 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform">
+              <Crown className="w-5 h-5 text-zinc-950" />
+            </div>
+            <div>
+              <h1 className="font-display text-2xl font-bold tracking-wide bg-gradient-to-r from-amber-600 to-yellow-500 dark:from-amber-200 dark:to-amber-500 bg-clip-text text-transparent leading-none">
+                {t.brand}
+              </h1>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mt-0.5 hidden sm:block">
+                5★ Luxury Hotels
+              </p>
+            </div>
+          </Link>
+
+          {/* Center Top Navigation Links (Desktop) */}
+          <nav className="hidden xl:flex items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
+                      isActive
+                        ? "bg-gradient-to-r from-amber-500 to-yellow-500 text-zinc-950 shadow-md shadow-amber-500/20"
+                        : "text-zinc-600 dark:text-zinc-300 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400"
+                    }`
+                  }
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                  {item.badge > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-950/15 dark:bg-white/15">
+                      {item.badge}
+                    </span>
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          {/* Right Controls: Language + Theme + Admin Panel + Mobile Menu */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Language Switcher */}
+            <div className="hidden sm:flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              {["uz", "ru", "en"].map((l) => (
+                <button
+                  key={l}
+                  onClick={() => handleLangChange(l)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase transition-all ${
+                    lang === l
+                      ? "bg-amber-500 text-zinc-950 shadow"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+
+            {/* Theme Toggle */}
+            <button
+              onClick={handleThemeToggle}
+              className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-amber-500 hover:border-amber-500/50 transition-all"
+              title="Dark / Light"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+
+            {/* Admin Panel Button */}
+            <Link
+              to="/admin"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-zinc-950 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-[1.02] transition-all"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span className="hidden sm:inline">{t.nav.admin}</span>
+            </Link>
+
+            {/* Mobile/Tablet Menu Button */}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="xl:hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-500"
+              aria-label="Menu"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile / Tablet Dropdown Bar */}
+        {mobileOpen && (
+          <div className="xl:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-4 space-y-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                        isActive
+                          ? "bg-amber-500 text-zinc-950"
+                          : "bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300"
+                      }`
+                    }
+                  >
+                    <span className="flex items-center gap-2">
+                      <Icon className="w-4 h-4" />
+                      {item.label}
+                    </span>
+                    {item.badge > 0 && (
+                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-black/15 dark:bg-white/15">
+                        {item.badge}
+                      </span>
+                    )}
+                  </NavLink>
+                );
+              })}
+            </div>
+
+            <div className="flex sm:hidden items-center justify-between pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex gap-1">
+                {["uz", "ru", "en"].map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => handleLangChange(l)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase ${
+                      lang === l
+                        ? "bg-amber-500 text-zinc-950"
+                        : "bg-zinc-100 dark:bg-zinc-900 text-zinc-500"
+                    }`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1">{children}</main>
+      <ConciergeWidget />
+      <Footer />
+    </div>
+  );
+}
