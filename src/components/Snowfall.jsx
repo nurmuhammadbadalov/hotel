@@ -76,7 +76,7 @@ export default function Snowfall() {
       />
 
       {/* Bottom Snowbank + Boy & Girl Shoveling Snow */}
-      <div className="fixed bottom-0 inset-x-0 pointer-events-none z-[61] overflow-hidden">
+      <div className="fixed bottom-0 inset-x-0 pointer-events-none z-[61] overflow-visible">
         {/* Soft Wavy Snow Bank */}
         <svg
           viewBox="0 0 1440 70"
