@@ -54,6 +54,12 @@ export default function PublicLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col">
+      {/* Luxury Golden Announcement Strip */}
+      <div className="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-zinc-950 text-[11px] sm:text-xs font-bold py-1.5 px-4 text-center tracking-wide">
+        ✨ Osiyo Hotel VIP — Birinchi bron uchun 20% chegirma! Promo-kod:{" "}
+        <span className="underline decoration-zinc-950/50">OSIYO20</span>
+      </div>
+
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-amber-500/20 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
