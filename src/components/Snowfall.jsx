@@ -21,14 +21,14 @@ export default function Snowfall() {
     };
     window.addEventListener("resize", handleResize);
 
-    const flakes = Array.from({ length: 95 }).map(() => ({
+    const flakes = Array.from({ length: 85 }).map(() => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.5 + Math.random() * 3.5,
-      speedY: 0.7 + Math.random() * 1.4,
-      swayAmp: 0.4 + Math.random() * 0.9,
+      r: 1.2 + Math.random() * 2.8,
+      speedY: 0.55 + Math.random() * 1.15,
+      swayAmp: 0.3 + Math.random() * 0.7,
       swayPhase: Math.random() * Math.PI * 2,
-      opacity: 0.35 + Math.random() * 0.6,
+      opacity: 0.35 + Math.random() * 0.55,
     }));
 
     const render = () => {
@@ -36,7 +36,7 @@ export default function Snowfall() {
 
       for (const f of flakes) {
         f.y += f.speedY;
-        f.swayPhase += 0.018;
+        f.swayPhase += 0.015;
         f.x += Math.sin(f.swayPhase) * f.swayAmp;
 
         if (f.y > height + 10) {
@@ -69,98 +69,83 @@ export default function Snowfall() {
 
   return (
     <>
-      {/* Silky Canvas Snowfall */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[60]"
       />
 
-      {/* Bottom Snowbank + Boy & Girl Shoveling Snow */}
-      <div className="fixed bottom-0 inset-x-0 pointer-events-none z-[61] overflow-visible">
-        {/* Soft Wavy Snow Bank */}
+      {/* Bottom Snowbank + Full-Height Boy & Girl Shoveling Scene */}
+      <div className="fixed bottom-0 inset-x-0 h-24 pointer-events-none z-[61]">
+        {/* Soft Translucent Snow Mound */}
         <svg
-          viewBox="0 0 1440 70"
+          viewBox="0 0 1440 48"
           preserveAspectRatio="none"
-          className="w-full h-9 sm:h-12 block drop-shadow-[0_-4px_12px_rgba(255,255,255,0.45)]"
+          className="absolute bottom-0 inset-x-0 w-full h-8 sm:h-10 drop-shadow-[0_-4px_14px_rgba(255,255,255,0.35)]"
         >
           <path
-            d="M0,42 C180,18 360,55 540,36 C720,16 900,52 1080,34 C1260,16 1350,42 1440,30 L1440,70 L0,70 Z"
-            fill="rgba(248, 250, 252, 0.92)"
+            d="M0,26 C240,8 480,38 720,22 C960,6 1200,34 1440,18 L1440,48 L0,48 Z"
+            fill="rgba(248, 250, 252, 0.88)"
           />
           <path
-            d="M0,54 C240,36 480,64 720,46 C960,28 1200,58 1440,42 L1440,70 L0,70 Z"
-            fill="rgba(224, 242, 254, 0.85)"
+            d="M0,36 C300,22 600,44 900,28 C1150,16 1320,34 1440,26 L1440,48 L0,48 Z"
+            fill="rgba(224, 242, 254, 0.9)"
           />
         </svg>
 
-        {/* Boy & Girl Cleaning Snow Scene (Centered Bottom) */}
-        <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 flex items-end gap-4 sm:gap-7">
-          {/* Bola (Boy with Blue Jacket & Shovel) */}
-          <div className="relative flex items-end">
-            {/* Snow Puff */}
-            <div className="animate-snow-puff-left absolute -left-5 bottom-8 flex gap-1">
+        {/* Boy & Girl Shoveling Snow (Full height visible inside h-24) */}
+        <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex items-end gap-6 sm:gap-10">
+          {/* Bola */}
+          <div className="relative">
+            <div className="animate-snow-puff-left absolute -left-4 bottom-9 flex gap-1">
               <span className="w-2 h-2 rounded-full bg-white shadow" />
               <span className="w-1.5 h-1.5 rounded-full bg-sky-100" />
             </div>
-            <svg width="58" height="68" viewBox="0 0 64 74" className="drop-shadow-md">
-              {/* Legs */}
-              <rect x="22" y="50" width="6" height="16" rx="3" fill="#1e293b" />
-              <rect x="34" y="50" width="6" height="16" rx="3" fill="#1e293b" />
-              {/* Boots */}
-              <ellipse cx="24" cy="67" rx="5" ry="3" fill="#0f172a" />
-              <ellipse cx="38" cy="67" rx="5" ry="3" fill="#0f172a" />
-              {/* Winter Coat */}
-              <rect x="18" y="28" width="26" height="25" rx="8" fill="#0284c7" />
-              {/* Scarf */}
-              <rect x="20" y="26" width="22" height="5" rx="2.5" fill="#f59e0b" />
-              {/* Head */}
-              <circle cx="31" cy="18" r="9.5" fill="#fde68a" />
-              {/* Winter Beanie */}
-              <path d="M21,16 C21,8 41,8 41,16 Z" fill="#0369a1" />
-              <circle cx="31" cy="7" r="3" fill="#ffffff" />
-              {/* Eyes & Smile */}
-              <circle cx="28" cy="18" r="1.2" fill="#1e293b" />
-              <circle cx="34" cy="18" r="1.2" fill="#1e293b" />
-              <path d="M28.5,21.5 Q31,23.5 33.5,21.5" stroke="#1e293b" strokeWidth="1.2" fill="none" />
-              {/* Animated Shovel */}
+            <svg width="64" height="76" viewBox="0 0 64 76" className="drop-shadow-lg overflow-visible">
+              <rect x="23" y="52" width="6" height="16" rx="3" fill="#1e293b" />
+              <rect x="34" y="52" width="6" height="16" rx="3" fill="#1e293b" />
+              <ellipse cx="25" cy="69" rx="5" ry="3" fill="#0f172a" />
+              <ellipse cx="38" cy="69" rx="5" ry="3" fill="#0f172a" />
+              <rect x="19" y="30" width="25" height="24" rx="8" fill="#0284c7" />
+              <rect x="21" y="28" width="21" height="5" rx="2.5" fill="#f59e0b" />
+              <circle cx="31.5" cy="20" r="9.5" fill="#fde68a" />
+              <circle cx="27" cy="22" r="2" fill="#fda4af" opacity="0.6" />
+              <circle cx="36" cy="22" r="2" fill="#fda4af" opacity="0.6" />
+              <path d="M21.5,18 C21.5,9 41.5,9 41.5,18 Z" fill="#0369a1" />
+              <circle cx="31.5" cy="8.5" r="3" fill="#ffffff" />
+              <circle cx="28.5" cy="19.5" r="1.2" fill="#1e293b" />
+              <circle cx="34.5" cy="19.5" r="1.2" fill="#1e293b" />
+              <path d="M29,23 Q31.5,25 34,23" stroke="#1e293b" strokeWidth="1.2" fill="none" />
               <g className="animate-shovel">
-                <line x1="16" y1="36" x2="6" y2="62" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
-                <path d="M1,60 L12,62 L10,69 L0,67 Z" fill="#f59e0b" />
+                <line x1="17" y1="38" x2="6" y2="64" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
+                <path d="M1,62 L12,64 L10,71 L0,69 Z" fill="#f59e0b" />
               </g>
             </svg>
           </div>
 
-          {/* Qiz (Girl with Pink/Rose Coat & Shovel) */}
-          <div className="relative flex items-end">
-            {/* Snow Puff */}
-            <div className="animate-snow-puff-right absolute -right-5 bottom-8 flex gap-1">
+          {/* Qiz */}
+          <div className="relative">
+            <div className="animate-snow-puff-right absolute -right-4 bottom-9 flex gap-1">
               <span className="w-2 h-2 rounded-full bg-white shadow" />
               <span className="w-1.5 h-1.5 rounded-full bg-sky-100" />
             </div>
-            <svg width="58" height="68" viewBox="0 0 64 74" className="drop-shadow-md">
-              {/* Legs */}
-              <rect x="23" y="50" width="6" height="16" rx="3" fill="#334155" />
-              <rect x="34" y="50" width="6" height="16" rx="3" fill="#334155" />
-              {/* Boots */}
-              <ellipse cx="26" cy="67" rx="5" ry="3" fill="#881337" />
-              <ellipse cx="38" cy="67" rx="5" ry="3" fill="#881337" />
-              {/* Winter Coat */}
-              <path d="M20,28 L43,28 L46,53 L17,53 Z" fill="#e11d48" />
-              {/* Scarf */}
-              <rect x="21" y="26" width="21" height="5" rx="2.5" fill="#fef08a" />
-              {/* Head */}
-              <circle cx="31.5" cy="18" r="9.5" fill="#fde68a" />
-              {/* Winter Hat */}
-              <path d="M21.5,16 C21.5,8 41.5,8 41.5,16 Z" fill="#be123c" />
-              <circle cx="31.5" cy="7" r="3" fill="#ffffff" />
-              {/* Eyes & Smile */}
-              <circle cx="28.5" cy="18" r="1.2" fill="#1e293b" />
-              <circle cx="34.5" cy="18" r="1.2" fill="#1e293b" />
-              <path d="M29,21.5 Q31.5,23.5 34,21.5" stroke="#1e293b" strokeWidth="1.2" fill="none" />
-              {/* Animated Shovel */}
+            <svg width="64" height="76" viewBox="0 0 64 76" className="drop-shadow-lg overflow-visible">
+              <rect x="23" y="52" width="6" height="16" rx="3" fill="#334155" />
+              <rect x="34" y="52" width="6" height="16" rx="3" fill="#334155" />
+              <ellipse cx="26" cy="69" rx="5" ry="3" fill="#881337" />
+              <ellipse cx="38" cy="69" rx="5" ry="3" fill="#881337" />
+              <path d="M20,30 L43,30 L46,54 L17,54 Z" fill="#e11d48" />
+              <rect x="21" y="28" width="21" height="5" rx="2.5" fill="#fef08a" />
+              <circle cx="31.5" cy="20" r="9.5" fill="#fde68a" />
+              <circle cx="27" cy="22" r="2" fill="#fda4af" opacity="0.7" />
+              <circle cx="36" cy="22" r="2" fill="#fda4af" opacity="0.7" />
+              <path d="M21.5,18 C21.5,9 41.5,9 41.5,18 Z" fill="#be123c" />
+              <circle cx="31.5" cy="8.5" r="3" fill="#ffffff" />
+              <circle cx="28.5" cy="19.5" r="1.2" fill="#1e293b" />
+              <circle cx="34.5" cy="19.5" r="1.2" fill="#1e293b" />
+              <path d="M29,23 Q31.5,25 34,23" stroke="#1e293b" strokeWidth="1.2" fill="none" />
               <g className="animate-shovel">
-                <line x1="47" y1="36" x2="57" y2="62" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
-                <path d="M51,62 L62,60 L63,67 L53,69 Z" fill="#38bdf8" />
+                <line x1="47" y1="38" x2="57" y2="64" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
+                <path d="M51,64 L62,62 L63,69 L53,71 Z" fill="#38bdf8" />
               </g>
             </svg>
           </div>

@@ -31,7 +31,7 @@ export default function ConciergeWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 left-5 z-40">
+    <div className="fixed bottom-12 right-5 z-[65]">
       {open && (
         <div className="mb-3 w-80 max-w-[88vw] rounded-3xl bg-white dark:bg-zinc-900 border border-amber-500/35 shadow-2xl overflow-hidden animate-modal-pop">
           <div className="p-4 bg-gradient-to-r from-amber-500 to-yellow-500 text-zinc-950 flex items-center justify-between">
