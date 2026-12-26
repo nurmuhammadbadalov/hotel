@@ -27,7 +27,7 @@ export function HotelProvider({ children }) {
   );
   const [lang, setLang] = useState(() => loadStorage("osiyo_lang", "uz"));
   const [rooms, setRooms] = useState(() =>
-    loadStorage("osiyo_rooms", INITIAL_ROOMS)
+    loadStorage("osiyo_rooms_v2", INITIAL_ROOMS)
   );
   const [branches, setBranches] = useState(() =>
     loadStorage("osiyo_branches", INITIAL_BRANCHES)
@@ -69,7 +69,7 @@ export function HotelProvider({ children }) {
   }, [lang]);
 
   useEffect(() => {
-    localStorage.setItem("osiyo_rooms", JSON.stringify(rooms));
+    localStorage.setItem("osiyo_rooms_v2", JSON.stringify(rooms));
   }, [rooms]);
 
   useEffect(() => {

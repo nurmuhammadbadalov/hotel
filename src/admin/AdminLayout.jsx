@@ -108,7 +108,22 @@ export default function AdminLayout({ activeTab, setActiveTab, children }) {
       </div>
 
       {/* Bottom Actions */}
-      <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
+      <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+        <div className="p-3 rounded-2xl bg-gradient-to-br from-amber-500/10 to-yellow-500/5 border border-amber-500/20 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-600 text-zinc-950 font-bold flex items-center justify-center text-sm shadow">
+            S
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-zinc-900 dark:text-white truncate">
+              Super Admin
+            </p>
+            <p className="text-[10px] text-emerald-500 font-semibold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Telegram Bot Ulagan
+            </p>
+          </div>
+        </div>
+
         <Link
           to="/"
           className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-amber-500/10 hover:text-amber-500 transition-colors"

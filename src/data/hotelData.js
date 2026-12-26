@@ -149,6 +149,57 @@ export const INITIAL_BRANCHES = [
 
 export const INITIAL_ROOMS = [
   {
+    id: "vip1",
+    name: "Osiyo Crown Diamond VIP",
+    category: "VIP Class",
+    vipRank: 1,
+    branch: "Osiyo Hotel — Toshkent City",
+    price: 550,
+    guests: 4,
+    size: 165,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+    description:
+      "Shaxsiy lift, panoramali infinity hovuz, 24/7 shaxsiy butler va Rolls-Royce aeroport transferi kiritilgan #1 VIP saroy.",
+    amenities: ["Shaxsiy hovuz", "24/7 Butler", "Rolls-Royce Transfer", "VIP SPA"],
+  },
+  {
+    id: "vip2",
+    name: "Registon Imperial Gold VIP",
+    category: "VIP Class",
+    vipRank: 2,
+    branch: "Osiyo Hotel — Samarqand Registon",
+    price: 480,
+    guests: 4,
+    size: 140,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+    description:
+      "Registon maydoniga to‘g‘ridan-to‘g‘ri qaragan oltin bezakli terassa, marmar hammom va shaxsiy oshpaz xizmati.",
+    amenities: ["Registon Manzara", "Shaxsiy Oshpaz", "Jakuzi", "Nonushta"],
+  },
+  {
+    id: "vip3",
+    name: "Chimyon Sky Chalet VIP",
+    category: "VIP Class",
+    vipRank: 3,
+    branch: "Osiyo Hotel — Chimyon Resort",
+    price: 450,
+    guests: 5,
+    size: 150,
+    rating: 5.0,
+    available: true,
+    image:
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+    description:
+      "Tog‘ cho‘qqisiga qaragan kaminli zal, shaxsiy issiq sauna va qishki termal hovuzli oliy VIP villa.",
+    amenities: ["Kamin & Terassa", "Shaxsiy Sauna", "Termal Hovuz", "VIP Transfer"],
+  },
+  {
     id: "r1",
     name: "Royal Osiyo Presidential Suite",
     category: "Presidential",
