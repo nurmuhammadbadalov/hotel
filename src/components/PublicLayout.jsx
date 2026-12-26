@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sun,
   Moon,
+  Snowflake,
   Menu,
   X,
 } from "lucide-react";
@@ -18,11 +19,29 @@ import { useHotel } from "../context/HotelContext";
 import { useToast } from "../context/ToastContext";
 import Footer from "./Footer";
 import ConciergeWidget from "./ConciergeWidget";
+import Snowfall from "./Snowfall";
 
 export default function PublicLayout({ children }) {
-  const { theme, toggleTheme, lang, setLang, t, favorites } = useHotel();
+  const {
+    theme,
+    toggleTheme,
+    snowMode,
+    toggleSnowMode,
+    lang,
+    setLang,
+    t,
+    favorites,
+  } = useHotel();
   const { showToast } = useToast();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleSnowToggle = () => {
+    toggleSnowMode();
+    showToast(
+      !snowMode ? "Qor rejimi yoqildi ❄️" : "Qor rejimi o‘chirildi",
+      "info"
+    );
+  };
 
   const handleLangChange = (newLang) => {
     setLang(newLang);
@@ -54,6 +73,7 @@ export default function PublicLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col">
+      <Snowfall />
       {/* Luxury Golden Announcement Strip */}
       <div className="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-zinc-950 text-[11px] sm:text-xs font-bold py-1.5 px-4 text-center tracking-wide">
         ✨ Osiyo Hotel VIP — Birinchi bron uchun 20% chegirma! Promo-kod:{" "}
@@ -125,6 +145,19 @@ export default function PublicLayout({ children }) {
                 </button>
               ))}
             </div>
+
+            {/* Snow Mode Toggle */}
+            <button
+              onClick={handleSnowToggle}
+              className={`p-2.5 rounded-xl border transition-all ${
+                snowMode
+                  ? "bg-sky-500/15 border-sky-400/50 text-sky-400 shadow-sm shadow-sky-500/20"
+                  : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-sky-400"
+              }`}
+              title="Qor rejimi (Snow Mode)"
+            >
+              <Snowflake className={`w-4 h-4 ${snowMode ? "animate-spin" : ""}`} style={{ animationDuration: "8s" }} />
+            </button>
 
             {/* Theme Toggle */}
             <button

@@ -3,7 +3,9 @@ import PublicLayout from "../components/PublicLayout";
 import Hero from "../components/Hero";
 import ServicesSection from "../components/ServicesSection";
 import RoomsSection from "../components/RoomsSection";
+import WhyOsiyoSection from "../components/WhyOsiyoSection";
 import SpecialOfferBanner from "../components/SpecialOfferBanner";
+import FaqSection from "../components/FaqSection";
 import BookingModal from "../components/BookingModal";
 
 export default function HomePage() {
@@ -19,7 +21,9 @@ export default function HomePage() {
         showFavOnly={showFavOnly}
         setShowFavOnly={setShowFavOnly}
       />
+      <WhyOsiyoSection />
       <SpecialOfferBanner />
+      <FaqSection />
 
       {selectedRoom && (
         <BookingModal

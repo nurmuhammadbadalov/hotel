@@ -22,6 +22,9 @@ export function HotelProvider({ children }) {
   const [theme, setTheme] = useState(() =>
     loadStorage("osiyo_theme", "dark")
   );
+  const [snowMode, setSnowMode] = useState(() =>
+    loadStorage("osiyo_snow", true)
+  );
   const [lang, setLang] = useState(() => loadStorage("osiyo_lang", "uz"));
   const [rooms, setRooms] = useState(() =>
     loadStorage("osiyo_rooms", INITIAL_ROOMS)
@@ -82,6 +85,13 @@ export function HotelProvider({ children }) {
 
   const toggleTheme = () =>
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+
+  const toggleSnowMode = () =>
+    setSnowMode((prev) => {
+      const next = !prev;
+      localStorage.setItem("osiyo_snow", JSON.stringify(next));
+      return next;
+    });
 
   const toggleFavorite = (roomId) => {
     let added = false;
@@ -169,6 +179,8 @@ export function HotelProvider({ children }) {
       value={{
         theme,
         toggleTheme,
+        snowMode,
+        toggleSnowMode,
         lang,
         setLang,
         t,
