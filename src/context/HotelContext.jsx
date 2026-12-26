@@ -56,6 +56,15 @@ export function HotelProvider({ children }) {
   }, [theme]);
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (snowMode) {
+      root.classList.add("snow-active");
+    } else {
+      root.classList.remove("snow-active");
+    }
+  }, [snowMode]);
+
+  useEffect(() => {
     localStorage.setItem("osiyo_lang", JSON.stringify(lang));
   }, [lang]);
 
